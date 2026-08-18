@@ -2,12 +2,14 @@ package net.chocomint.more_ores.block;
 
 import net.chocomint.more_ores.More_Ores;
 import net.chocomint.more_ores.block.custom.*;
+import net.chocomint.more_ores.block.entity.PedestalBlockEntity;
 import net.chocomint.more_ores.fluid.ModFluids;
 import net.chocomint.more_ores.item.ModItemGroup;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.*;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -56,9 +58,12 @@ public class ModBlocks {
 			new ElectricTubeBlock(FabricBlockSettings.of(Material.METAL)));
 
 	public static final Block STONE_BRICKS_PEDESTAL = registerBlock("stone_bricks_pedestal",
-			new PedestalBlock(FabricBlockSettings.of(Material.STONE).strength(8f)));
+			new PedestalEntityBlock(FabricBlockSettings.of(Material.STONE).strength(8f)));
 	public static final Block DIAMOND_PEDESTAL = registerBlock("diamond_pedestal",
-			new PedestalBlock(FabricBlockSettings.of(Material.STONE).strength(10f)));
+			new PedestalEntityBlock(FabricBlockSettings.of(Material.STONE).strength(10f)));
+
+	public static final BlockEntityType<PedestalBlockEntity> PEDESTAL_BLOCK_ENTITY =
+			BlockEntityType.register(new Identifier(More_Ores.MOD_ID, "pedestal_block_entity"), PedestalBlockEntity::new);
 
 	// Fluids
 	public static final Block RADIOACTIVE_WATER_BLOCK = registerBlock("radioactive_water_block",
